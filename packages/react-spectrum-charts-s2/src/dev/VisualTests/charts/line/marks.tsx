@@ -68,7 +68,7 @@ export const lineMarks = ({ variant }: MarksProps): ReactElement[] => {
       metricRanges={full ? [{ metricStart: 'low', metricEnd: 'high' }] : undefined}
       trendlines={full ? [{ method: 'average' }] : undefined}
     >
-      {!sparkline && <LinePointAnnotation />}
+      {!sparkline && <LinePointAnnotation matchLineColor={full} />}
       {full && <LineDirectLabel />}
       {variant === 'forecast' && <LineForecast metric="forecast" start={2} label="Forecast" />}
       <ChartInspect>{inspectContent}</ChartInspect>
