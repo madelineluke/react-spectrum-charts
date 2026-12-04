@@ -289,7 +289,7 @@ export const getStackedMetricEncodings = (options: BarSpecOptions, drawIn = fals
 export const getCornerRadiusEncodings = (options: BarSpecOptions): RectEncodeEntry => {
   const { type, metric, hasSquareCorners } = options;
   // S2 always uses 4px corner radius (or 0 if square corners requested)
-  const cornerRadius = hasSquareCorners ? 0 : 4;
+  const cornerRadius = hasSquareCorners ? 0 : 8;
 
   let rectEncodeEntry: RectEncodeEntry;
 
@@ -330,7 +330,7 @@ export const getStackedCornerRadiusTransforms = ({
   const [stackMax, stackMin] = getBarStackTotalFields(name);
   const [topField, bottomField] = getStackedCornerRadiusFields(name);
   // S2 always uses 4px corner radius (or 0 if square corners requested)
-  const cornerRadius = hasSquareCorners ? 0 : 4;
+  const cornerRadius = hasSquareCorners ? 0 : 8;
   return [
     {
       type: 'formula',
